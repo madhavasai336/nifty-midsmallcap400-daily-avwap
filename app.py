@@ -84,7 +84,7 @@ def red3_value(df):
         return None
     return float((high * vol).sum() / total_vol)
 
-def download_prices(tickers, period="2y", batch_size=20):
+def download_prices(tickers, period="5y", batch_size=20):
     output = {}
     errors = []
     progress = st.progress(0)
@@ -113,7 +113,7 @@ def download_prices(tickers, period="2y", batch_size=20):
 with st.sidebar:
     st.header("Scan settings")
     mode = st.radio("Show results", ["Latest daily status", "All days above", "New cross above"])
-    history_days = st.slider("History to display (completed trading days)", 1, 252, 30)
+    history_days = st.slider("History to display (completed trading days)", 1, 1000, 500)
     batch_size = st.slider("Stocks per batch", 5, 50, 20, 5)
     st.caption("RED #3 requires 305 daily bars. Current in-progress daily candle is excluded.")
 
@@ -124,7 +124,7 @@ if st.button("Run NIFTY MidSmallcap 400 DAILY scan", type="primary", use_contain
         st.success(f"Loaded {len(symbols)} constituents.")
         tickers = [s + ".NS" for s in symbols]
         with st.spinner("Downloading NIFTY 50 and constituent daily data. This may take several minutes…"):
-            market_raw = yf.download(NIFTY_SYMBOL, period="2y", interval="1d",
+            market_raw = yf.download(NIFTY_SYMBOL, period="5y", interval="1d",
                                      auto_adjust=False, progress=False, threads=False)
             market = normalize_download(market_raw, NIFTY_SYMBOL)
             price_data, errors = download_prices(tickers, batch_size=batch_size)
